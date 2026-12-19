@@ -5,6 +5,7 @@ enum SpeciesState {
   aqueous
 }
 
+/// Represents a chemical species with its properties.
 class Species {
   final String name, id, formula, color;
   final Map<String, int> atoms;
@@ -22,6 +23,7 @@ class Species {
     required this.color,
   });
 
+  /// Creates a [Species] from a JSON object.
   factory Species.fromJson(Map<String, dynamic> json) {
     return Species(
       id: json['id'] as String,
