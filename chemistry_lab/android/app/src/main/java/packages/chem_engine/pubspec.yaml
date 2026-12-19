@@ -8,6 +8,8 @@ environment:
 
 # Add regular dependencies here.
 dependencies:
+  chem_engine: 
+    path: packages/chem_engine
   # path: ^1.9.0
 
 dev_dependencies:
