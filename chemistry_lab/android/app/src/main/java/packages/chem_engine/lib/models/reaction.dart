@@ -1,5 +1,5 @@
-import 'models/effect.dart';
 
+import 'effect.dart';
 /// Something that must be true before a reaction can happen.
 ///
 /// Example: {"kind": "minTemperature", "value": 100}

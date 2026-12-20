@@ -1,114 +1,100 @@
-# Setup Guide
-
-This guide covers setting up and running the `chemistry_lab` Flutter project on
-Windows. Flutter includes the Dart SDK, so you normally install Flutter rather
-than installing Dart separately.
-
-## 1. Install Flutter and the required tools
-
-1. Install the latest stable Flutter SDK by following the
-   [Flutter installation guide](https://docs.flutter.dev/get-started/install).
-   Add the Flutter `bin` directory to your `PATH`.
-2. This project's `pubspec.yaml` requires Dart `^3.14.0`. Use a Flutter stable
-   release whose bundled Dart SDK satisfies that constraint.
-3. Install [Android Studio](https://developer.android.com/studio) if you want
-   to run the Android app. In Android Studio's SDK Manager, install an Android
-   SDK and platform tools. Create and start an Android Virtual Device (AVD), or
-   connect an Android device with USB debugging enabled.
-4. Open PowerShell and check the installation:
-
-   ```powershell
-   flutter --version
-   dart --version
-   flutter doctor
-   ```
-
-   Follow any `flutter doctor` instructions for the platforms you plan to use.
-   You do not need to install Dart separately when using Flutter.
-
-## 2. Get the project dependencies
-
-In PowerShell, change to the project directory (the directory containing
-`pubspec.yaml`), then fetch its dependencies:
-
+# Setup Guide (Windows, Android only)
+ 
+Do this once per computer. **Use Wi-Fi**: the first-time downloads are several GB in total. After that, builds use almost no data.
+ 
+## 1. Install
+ 
+1. **Flutter SDK** (stable channel). Put it in a short path with no spaces, e.g. `C:\src\flutter`, and add `C:\src\flutter\bin` to PATH.
+2. **Android Studio**. Open it once and finish the setup wizard so it downloads the Android SDK.
+3. **Git**.
+4. **VS Code** with the *Flutter* and *Dart* extensions (optional but recommended).
+ 
+Check the version everyone uses: run `flutter --version` and make sure it matches the team lead's.
+ 
+## 2. Android SDK tools
+ 
+In Android Studio: **SDK Manager → SDK Tools** tab. Tick and apply:
+- Android SDK Command-line Tools (latest)
+- Android SDK Platform-Tools
+ 
+(Untick "Hide Obsolete Packages" if you can't see the command-line tools.)
+ 
+Note the **Android SDK Location** shown at the top of that screen. Tell Flutter about it (use YOUR path):
+ 
 ```powershell
-cd "path\to\android-chemical-lab-sim\chemistry_lab"
+flutter config --android-sdk "C:\Users\<you>\AppData\Local\Android\Sdk"
+flutter doctor --android-licenses
+```
+ 
+Type `y` at every prompt.
+ 
+## 3. Turn off platforms we don't use (saves data and disk)
+ 
+```powershell
+flutter config --no-enable-web --no-enable-windows-desktop --no-enable-linux-desktop --no-enable-macos-desktop
+flutter precache --android
+```
+ 
+## 4. Check it
+ 
+```powershell
+flutter doctor
+```
+ 
+Only the **Android toolchain** needs a green check. Ignore Chrome and Visual Studio errors.
+ 
+## 5. Get the project
+ 
+```powershell
+git clone <repo url>
+cd chemistry_lab
 flutter pub get
 ```
-
-Dependencies are declared in `pubspec.yaml` and resolved versions are recorded
-in `pubspec.lock`. Run `flutter pub get` after cloning the project or changing
-the dependency manifest.
-
-### Add Flame (optional)
-
-Flame is not currently listed as a project dependency. If you plan to build
-game features with Flame, add it from the project directory:
-
-```powershell
-flutter pub add flame
-```
-
-This adds Flame to `pubspec.yaml` and resolves the package. Import it in Dart
-code where needed, for example:
-
-```dart
-import 'package:flame/game.dart';
-```
-
-### JSON support
-
-For basic JSON encoding and decoding, Dart already provides `dart:convert`;
-there is no package to install:
-
-```dart
-import 'dart:convert';
-
-final Map<String, dynamic> data =
-    jsonDecode('{"name":"Water"}') as Map<String, dynamic>;
-final String json = jsonEncode(data);
-```
-
-For generated JSON serialization code, add the packages only if the project
-needs that workflow:
-
-```powershell
-flutter pub add json_annotation
-flutter pub add --dev json_serializable build_runner
-```
-
-## 3. Run the app
-
-Start an Android emulator or connect a device, then list available targets:
-
-```powershell
-flutter devices
-```
-
-From the project directory, start the app:
-
+ 
+Keep the project folder path short and free of spaces if possible.
+ 
+## 6. A device to run on
+ 
+**Real phone (recommended):**
+1. Settings → About phone → tap Build number 7 times.
+2. Settings → System & updates → Developer options → turn on USB debugging.
+3. Plug in, choose "Transfer files", accept the prompt on the phone.
+4. `flutter devices` should list it.
+ 
+Huawei note: this works on Android-based EMUI and older HarmonyOS. It does NOT work on HarmonyOS NEXT. If the phone doesn't show up, install Huawei HiSuite for the USB driver.
+ 
+**Emulator:** Android Studio → Device Manager → create a device. Needs virtualization enabled in BIOS. Each system image is 1 to 2 GB.
+ 
+## 7. Run
+ 
 ```powershell
 flutter run
 ```
-
-If more than one device is available, choose one using the device ID shown by
-`flutter devices`:
-
+ 
+The first build downloads Gradle and takes several minutes. A black screen on the phone is correct for the starter game.
+ 
+## Engine tests (no phone needed)
+ 
 ```powershell
-flutter run -d <device-id>
+cd packages\chem_engine
+dart pub get
+dart test
 ```
-
-You can also run the app from VS Code after installing the Flutter extension:
-open this project, select a device in the status bar, and press **F5**.
-
-## 4. Useful commands
-
-```powershell
-flutter analyze
-flutter test
-flutter clean
-flutter pub get
-```
-
-`flutter clean` removes generated build files. Run `flutter pub get` afterward
-if needed.
+ 
+## Common errors
+ 
+| Error | Fix |
+|---|---|
+| `cmdline-tools component is missing` | Install Command-line Tools in SDK Manager (step 2), then rerun `flutter doctor`. |
+| `SDK location not found` | Run the `flutter config --android-sdk` command in step 2, then `flutter pub get`. Check `android/local.properties` has an `sdk.dir=` line. Do not commit that file. |
+| `Android sdkmanager did not install NDK ...` | SDK Manager → SDK Tools → tick "Show Package Details" → NDK (Side by side) → tick the exact version named in the error → Apply. Make sure the SDK Location in Android Studio is the same one Flutter uses. |
+| `Couldn't resolve the package 'flame'` or `'flutter'` | Run `flutter pub get` in the folder containing `pubspec.yaml`. Entry file must be `lib/main.dart`. |
+| `Waiting for another flutter command to release the startup lock` | Another flutter/dart command is still running. Wait, or close other terminals. |
+| Phone not listed in `flutter devices` | Check cable (data, not charge-only), USB debugging on, accept the prompt on the phone. |
+ 
+## Rules for the repo
+ 
+- Commit `pubspec.yaml` AND `pubspec.lock` so everyone has the same package versions.
+- Never commit `android/local.properties` (it holds your personal paths). It should already be in `.gitignore`.
+- Adding chemicals or reactions only means editing the JSON files in `assets/data/`. Run `dart test` before committing.
+ 
