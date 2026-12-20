@@ -1,0 +1,28 @@
+[
+    {
+        "id": "ch3cooh",
+        "name": "Vinegar",
+        "formula": "CH3COOH",
+        "atoms": {
+            "C": 2,
+            "H": 4
+        },
+        "molarMass": 60.05,
+        "state": "liquid",
+        "color": "FFFFFF00"
+    },
+    {
+        "id": "nahco3",
+        "name": "Baking soda",
+        "formula": "NAHCO3",
+        "atoms": {
+            "Na": 1,
+            "H": 1,
+            "C": 2,
+            "O": 3
+        },
+        "molarMass": 84.01,
+        "state": "solid",
+        "color": "#FFFFFF"
+    }
+]
