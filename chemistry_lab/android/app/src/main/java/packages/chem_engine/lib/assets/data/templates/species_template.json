@@ -1,0 +1,12 @@
+{
+  "id": "species_id",
+  "name": "Species Name",
+  "formula": "H2O",
+  "atoms": {
+    "H": 2,
+    "O": 1
+  },
+  "molarMass": 18.015,
+  "state": "liquid",
+  "color": "#FFFFFF"
+}
