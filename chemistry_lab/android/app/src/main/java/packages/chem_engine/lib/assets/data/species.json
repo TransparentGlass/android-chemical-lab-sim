@@ -5,24 +5,111 @@
         "formula": "CH3COOH",
         "atoms": {
             "C": 2,
-            "H": 4
+            "H": 4,
+            "O": 2
         },
         "molarMass": 60.05,
         "state": "liquid",
-        "color": "FFFFFF00"
+        "color": "#00FFFFFF"
     },
     {
         "id": "nahco3",
         "name": "Baking soda",
-        "formula": "NAHCO3",
+        "formula": "NaHCO3",
         "atoms": {
             "Na": 1,
             "H": 1,
-            "C": 2,
+            "C": 1,
             "O": 3
         },
         "molarMass": 84.01,
         "state": "solid",
         "color": "#FFFFFF"
+    },
+    {
+        "id": "caco3",
+        "name": "Chalk",
+        "formula": "CaCO3",
+        "atoms": {
+            "Ca": 1,
+            "C": 1,
+            "O": 3
+        },
+        "molarMass": 100.09,
+        "state": "solid",
+        "color": "#FFFFFF"
+    },
+    {
+        "id": "hcl",
+        "name": "Hydrochloric acid",
+        "formula": "HCl",
+        "atoms": {
+            "H": 1,
+            "Cl": 1
+        },
+        "molarMass": 36.46,
+        "state": "aqueous",
+        "color": "#00FFFFFF"
+    },
+    {
+        "id": "cuso4",
+        "name": "Copper(II) sulfate",
+        "formula": "CuSO4",
+        "atoms": {
+            "Cu": 1,
+            "S": 1,
+            "O": 4
+        },
+        "molarMass": 159.61,
+        "state": "aqueous",
+        "color": "#802196F3"
+    },
+    {
+        "id": "naoh",
+        "name": "Sodium hydroxide",
+        "formula": "NaOH",
+        "atoms": {
+            "Na": 1,
+            "O": 1,
+            "H": 1
+        },
+        "molarMass": 40.00,
+        "state": "aqueous",
+        "color": "#00FFFFFF"
+    },
+    {
+        "id": "mg",
+        "name": "Magnesium",
+        "formula": "Mg",
+        "atoms": {
+            "Mg": 1
+        },
+        "molarMass": 24.31,
+        "state": "solid",
+        "color": "#C0C0C0"
+    },
+    {
+        "id": "cao",
+        "name": "Calcium oxide",
+        "formula": "CaO",
+        "atoms": {
+            "Ca": 1,
+            "O": 1
+        },
+        "molarMass": 56.08,
+        "state": "solid",
+        "color": "#FFFFFF"
+    },
+    {
+        "id": "h2o",
+        "name": "Water",
+        "formula": "H2O",
+        "atoms": {
+            "H": 2,
+            "O": 1
+        },
+        "molarMass": 18.02,
+        "state": "liquid",
+        "color": "#00FFFFFF"
     }
 ]
