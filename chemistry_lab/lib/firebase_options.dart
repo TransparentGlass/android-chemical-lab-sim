@@ -39,48 +39,4 @@ class DefaultFirebaseOptions {
         );
     }
   }
-
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDuUF8BJH7ncJFY6RhHsbzvrru7NWCy8Jg',
-    appId: '1:65021463194:web:c7345c3d41271318572d23',
-    messagingSenderId: '65021463194',
-    projectId: 'chem-sim-lab-assistant', //VERY IMPORTANT FOR AI
-    authDomain: 'chem-sim-lab-assistant.firebaseapp.com',
-    storageBucket: 'chem-sim-lab-assistant.firebasestorage.app',
-    measurementId: 'G-JR7KK0T5FB',
-  );
-
-  static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyA2LGcqcuXj5O-DUebt-ueIiEcC5TM0VMQ',
-    appId: '1:65021463194:android:eadbc89c090700e8572d23',
-    messagingSenderId: '65021463194',
-    projectId: 'chem-sim-lab-assistant',
-    storageBucket: 'chem-sim-lab-assistant.firebasestorage.app',
-  );
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyC19u9oi0Aqvl20rXpv9cC-vtIuzp5BZZU',
-    appId: '1:65021463194:ios:f006b615e93406f3572d23',
-    messagingSenderId: '65021463194',
-    projectId: 'chem-sim-lab-assistant',
-    storageBucket: 'chem-sim-lab-assistant.firebasestorage.app',
-    iosBundleId: 'com.example.chemistryLab',
-  );
-  static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyC19u9oi0Aqvl20rXpv9cC-vtIuzp5BZZU',
-    appId: '1:65021463194:ios:f006b615e93406f3572d23',
-    messagingSenderId: '65021463194',
-    projectId: 'chem-sim-lab-assistant',
-    storageBucket: 'chem-sim-lab-assistant.firebasestorage.app',
-    iosBundleId: 'com.example.chemistryLab',
-  );
-
-  static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyDuUF8BJH7ncJFY6RhHsbzvrru7NWCy8Jg',
-    appId: '1:65021463194:web:12fdf715ae770b48572d23',
-    messagingSenderId: '65021463194',
-    projectId: 'chem-sim-lab-assistant',
-    authDomain: 'chem-sim-lab-assistant.firebaseapp.com',
-    storageBucket: 'chem-sim-lab-assistant.firebasestorage.app',
-    measurementId: 'G-0H9VRVY96T',
-  );
 }
