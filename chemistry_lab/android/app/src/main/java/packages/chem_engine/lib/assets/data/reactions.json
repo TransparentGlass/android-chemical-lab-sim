@@ -1,0 +1,71 @@
+
+[
+  {
+    "id": "mg_hcl",
+    "type": "single_replacement",
+    "reactants": {
+      "mg": 1,
+      "hcl": 2
+    },
+    "products": {
+      "mgcl2": 1,
+      "h2": 1
+    },
+    "rate": 0.2,
+    "conditions": [],
+    "effects": [
+      {
+        "kind": "gas",
+        "species": "h2",
+        "delta": 0.0
+      }
+    ]
+  },
+  {
+    "id": "cuso4_naoh",
+    "type": "double_replacement",
+    "reactants": {
+      "cuso4": 1,
+      "naoh": 2
+    },
+    "products": {
+      "cuoh2": 1,
+      "na2so4": 1
+    },
+    "rate": 1.0,
+    "conditions": [],
+    "effects": [
+      {
+        "kind": "precipitate",
+        "species": "cuoh2",
+        "delta": 0.0
+      }
+    ]
+  },
+  {
+    "id": "zn_cuso4",
+    "type": "single_replacement",
+    "reactants": {
+      "zn": 1,
+      "cuso4": 1
+    },
+    "products": {
+      "znso4": 1,
+      "cu": 1
+    },
+    "rate": 0.1,
+    "conditions": [],
+    "effects": [
+      {
+        "kind": "colorChange",
+        "species": null,
+        "delta": 0.0
+      },
+      {
+        "kind": "precipitate",
+        "species": "cu",
+        "delta": 0.0
+      }
+    ]
+  }
+]

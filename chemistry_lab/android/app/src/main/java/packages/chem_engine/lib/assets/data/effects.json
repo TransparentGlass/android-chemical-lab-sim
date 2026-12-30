@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "gas",
+    "species": "h2",
+    "delta": 0.0
+  },
+  {
+    "kind": "precipitate",
+    "species": "cuoh2",
+    "delta": 0.0
+  },
+  {
+    "kind": "colorChange",
+    "species": null,
+    "delta": 0.0
+  },
+  {
+    "kind": "precipitate",
+    "species": "cu",
+    "delta": 0.0
+  }
+]

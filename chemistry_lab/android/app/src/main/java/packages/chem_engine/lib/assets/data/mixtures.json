@@ -1,0 +1,26 @@
+{
+  "mg_hcl": {
+    "moles": {
+      "mg": 0.02,
+      "hcl": 0.1,
+      "h2o": 5.55
+    },
+    "temperature": 25.0
+  },
+  "cuso4_naoh": {
+    "moles": {
+      "cuso4": 0.01,
+      "naoh": 0.02,
+      "h2o": 5.55
+    },
+    "temperature": 25.0
+  },
+  "zn_cuso4": {
+    "moles": {
+      "zn": 0.03,
+      "cuso4": 0.02,
+      "h2o": 5.55
+    },
+    "temperature": 25.0
+  }
+}
