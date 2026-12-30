@@ -97,6 +97,9 @@ Inside a reaction's `conditions` list, use the reaction format instead:
 { "kind": "minTemperature", "value": 100 }
 ```
 
+Reaction conditions currently support `minTemperature` and `maxTemperature`,
+both compared against the mixture's temperature in degrees Celsius.
+
 ---
 
 ## 4. Effect

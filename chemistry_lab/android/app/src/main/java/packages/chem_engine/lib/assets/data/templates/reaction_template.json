@@ -10,7 +10,7 @@
   "rate": 1.0,
   "conditions": [
     {
-      "kind": "temperature",
+      "kind": "minTemperature",
       "value": 25.0
     }
   ],
